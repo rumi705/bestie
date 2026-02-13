@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Pushpi 💕</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 15px;
+  overflow-y: auto;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  margin: auto;
+}
+
+.card h2 {
+  color: #a855f7;
+  margin: 10px 0;
+  font-size: 26px;
+}
+
+.card p {
+  color: #555;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.pushpi-pic {
+  width: 100%;
+  border-radius: 15px;
+  margin: 15px 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.buttons {
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 0 8px;
+}
+
+#yesBtn {
+  background: #a855f7;
+  color: white;
+}
+
+#noBtn {
+  background: #ddd;
+  color: #333;
+}
+
+.celebration-gif {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 15px;
+  margin: 20px auto;
+  display: block;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.emoji-float {
+  position: fixed;
+  font-size: 25px;
+  pointer-events: none;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+  <h2>Hey Pushpi! 💜</h2>
+
+  <img src="pushpi.jpg" alt="Pushpita" class="pushpi-pic">
+
+  <p>Of all the people in this world,</p>
+  <p>I somehow got the best one. 🌸</p>
+  <p>The one who knows my worst days</p>
+  <p>and still chooses to stay. 💜</p>
+  <br>
+  <p><strong>Will you be my best friend forever? 🌙✨</strong></p>
+
+  <div class="buttons">
+    <button id="yesBtn">ALWAYS 💜</button>
+    <button id="noBtn">Never 😜</button>
+  </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+let yesFontSize = 16;
+
+// NO button runs away
+document.body.addEventListener("mousemove", function(e) {
+  if (!noBtn) return;
+
+  const rect = noBtn.getBoundingClientRect();
+  const btnX = rect.left + rect.width / 2;
+  const btnY = rect.top + rect.height / 2;
+
+  const distX = e.clientX - btnX;
+  const distY = e.clientY - btnY;
+  const dist = Math.sqrt(distX * distX + distY * distY);
+
+  if (dist < 100) {
+    const randomX = Math.random() * (window.innerWidth - 150);
+    const randomY = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    yesFontSize = yesFontSize + 2;
+    yesBtn.style.fontSize = yesFontSize + "px";
+  }
+});
+
+// NO button clicked
+noBtn.addEventListener("click", function() {
+  document.getElementById("mainCard").innerHTML = `
+    <h2 style="color: #a855f7;">Nice try! 😏</h2>
+    <p style="color: #888; line-height: 1.8;">
+      You know you can't say no to me.<br><br>
+      We've been through too much together<br>
+      for you to even attempt that! 😄💜
+    </p>
+    <button onclick="location.reload()" style="background: #a855f7; color: white; padding: 12px 24px; border: none; border-radius: 25px; cursor: pointer; margin-top: 20px;">
+      Ok Fine, ALWAYS! 💜
+    </button>
+  `;
+});
+
+// YES button clicked
+yesBtn.addEventListener("click", function() {
+  const audio = new Audio("bestie-song.mp3");
+  audio.loop = true;
+  audio.play();
+
+  document.getElementById("mainCard").innerHTML = `
+    <h2 style="color: #a855f7;">I KNEW IT!! 🎉💜</h2>
+    <img src="bestie.gif" alt="Bestie" class="celebration-gif">
+    <p style="font-size: 15px; color: #888; line-height: 1.8;">
+      That's my Pushpi!! 🥹💜<br><br>
+      Here's to us — the chaos,<br>
+      the laughs, the late night talks,<br>
+      and everything in between! 🌙✨<br><br>
+      <strong>Best friends. Forever. No negotiations.</strong> 💜
+    </p>
+  `;
+
+  // Emojis floating up
+  const emojis = ["💜", "🌸", "✨", "🥹", "🌙", "💫", "🎉"];
+  setInterval(function() {
+    const emoji = document.createElement("div");
+    emoji.className = "emoji-float";
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * window.innerWidth + "px";
+    emoji.style.top = window.innerHeight + "px";
+    document.body.appendChild(emoji);
+    setTimeout(function() { emoji.remove(); }, 4000);
+  }, 300);
+
+  // Confetti
+  const colors = ["#a855f7", "#e0c3fc", "#f472b6", "#818cf8", "#c084fc"];
+  setInterval(function() {
+    const conf = document.createElement("div");
+    conf.className = "confetti-piece";
+    conf.style.left = Math.random() * window.innerWidth + "px";
+    conf.style.top = "-20px";
+    conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+    document.body.appendChild(conf);
+    setTimeout(function() { conf.remove(); }, 3000);
+  }, 100);
+});
+</script>
+
+</body>
+</html>
